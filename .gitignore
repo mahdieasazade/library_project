@@ -1,0 +1,64 @@
+# Generated .gitignore file for: JavaScript, Django, Python, VSCode, Linux, Windows, PostgreSQL, SQLite, Docker
+# Created with FOSSA's DevOps Tools
+
+# JavaScript
+# Add JavaScript-specific ignores here
+
+# Django
+# Add Django-specific ignores here
+db.sqlite3
+staticfiles/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+venv/
+env/
+.venv/
+.env
+*.so
+
+# VSCode
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Linux
+# Add Linux-specific ignores here
+
+# Windows
+# Add Windows-specific ignores here
+
+# PostgreSQL
+# Add PostgreSQL-specific ignores here
+
+# SQLite
+# Add SQLite-specific ignores here
+
+# Docker
+docker-compose.override.yml
+Dockerfile.override
+.dockerignore
+
+# Common
+.DS_Store
+Thumbs.db
+*.log
+*.bak
+*.tmp
+*.swp
+*~
+
+# IDE and editor generated files
+.idea/
+*.sublime-*
+
+# Local environment files
+.env
+.env.local
+.env.*.local

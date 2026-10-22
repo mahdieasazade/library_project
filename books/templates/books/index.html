@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        {% load static %}
+        <link rel="stylesheet" href="{% static 'style.css' %}">
+        <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        >
+        <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <title>کتابخانه من</title>
+
+    <style>
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    background-color: #f8f9fc;
+}
+
+header {
+    background-color: #fff;
+}
+
+.welcome {
+    padding: 70px 0;
+}
+
+.search_form {
+    margin-bottom: 40px;
+}
+
+.card {
+    border: none;
+    border-radius: 16px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.card .card-body {
+    padding: 25px;
+}
+
+.welcome {
+    padding: 60px 20px;
+    margin-bottom: 30px;
+    background: linear-gradient(135deg, #cfdbf3, #ffffff);
+    border-radius: 24px;
+}
+</style>
+
+</head>
+<body>
+    <header class="text-center bg-white border-bottom">
+        <nav class="container navbar navbar-collapse" id="mainNavbar">
+            <h1 class="navbar-brand fw-bold">کتابخانه من <i class="fa-solid fa-book-open text-primary"></i></h1>
+
+
+            <div class="d-flex gap-3 me-5">
+                <a href="/" class="nav-link">صفحه اصلی</a>
+                <a href="#books" class="nav-link">کتاب‌ها</a>
+            </div>
+            
+            {% if user.is_authenticated %}
+    <div class="d-flex align-items-center gap-3">
+        <span class="fw-bold">
+            <i class="fa-solid fa-user ms-1"></i>
+            {{ user.username }}
+        </span>
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-danger rounded-pill px-3">
+                خروج
+            </button>
+        </form>
+        <a href="{% url 'my_loans' %}" class="btn btn-outline-primary rounded-pill">کتاب‌های من</a>
+    </div>
+{% else %}
+    <div class="d-flex gap-2">
+        <a href="{% url 'login' %}" class="btn btn-outline-primary rounded-pill">
+            ورود
+        </a>
+        <a href="{% url 'register' %}" class="btn btn-primary rounded-pill">
+            ثبت‌نام
+        </a>
+    </div>
+{% endif %}
+        </nav>
+    </header>
+    
+    <main class="container text-center mt-5 py-5">
+        <div class="welcome">
+        <i class="fa-solid fa-book-open-reader fa-3x text-primary mb-4"></i>
+        <h1 class="display-5 fw-bold text-dark mb-4"> به کتابخانه خوش آمدید</h1>
+
+        <p class="text-secondary mb-4 h3">
+        کتاب مورد علاقه‌تان را پیدا کنید.
+        </p>
+        </div>
+        
+        <section class="mt-5" id="books">
+            <h2 class="fw-bold mb-4">کتاب های کتابخانه</h2>
+            <div class="search_form ol-md-8 col-lg-6 mx-auto">
+            <form method="get" class="d-flex gap-2 mb-4 mt-5">
+            <input
+            type="text"
+            name="q"
+            class="form-control"
+            placeholder="نام کتاب یا نویسنده..."
+            value="{{q}}"
+            >
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </form>
+            </div>
+            
+            <div class="row g-4">
+                {% for book in books %}
+                <div class="col-md-4 col-lg-3 col-sm-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="card-title">{{book.name}}</h4>
+                            <p class="card-text">{{book.author}}</p>
+                            <p class="card-text">نسخه های موجود : {{book.available_book}}</p>
+                            <a href="{% url 'book_detail' book.pk %}"class="btn btn-outline-primary rounded-pill"><i class="fa-solid fa-circle-info ms-1"></i> جزئیات کتاب</a>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <p class="text-secondary">کتابی یافت نشد</p>
+                {% endfor %}
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>

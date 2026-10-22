@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ book.name }}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="card shadow-sm border-0 rounded-4 p-4 mx-auto" style="max-width: 650px;">
+            <h1 class="fw-bold mb-3">{{ book.name }}</h1>
+
+            <p class="text-secondary">
+                نویسنده: {{ book.author }}
+            </p>
+
+            <p>
+                نسخه‌های موجود:
+                <strong>{{ book.available_book }}</strong>
+            </p>
+
+                {% if user.is_authenticated %}
+{% if book.available_book > 0 %}
+<a href="{% url 'request_loan' book.pk %}"
+        class="btn btn-primary rounded-pill">
+درخواست امانت
+</a>
+{% else %}
+<button class="btn btn-secondary rounded-pill" disabled>
+کتاب موجود نیست
+</button>
+{% endif %}
+{% else %}
+<a href="{% url 'login' %}"
+    class="btn btn-outline-primary rounded-pill">
+برای امانت وارد شوید
+</a>
+{% endif %}
+
+<a href="{% url 'home' %}" class="btn btn-outline-secondary rounded-pill mt-3">
+    بازگشت به صفحه اصلی
+</a>
+</div>
+    </div>
+</body>
+</html>
